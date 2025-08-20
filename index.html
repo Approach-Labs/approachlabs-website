@@ -3,55 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Approach Labs AI</title>
-    <meta name="description" content="Approach Labs AI - Building the future with artificial intelligence">
+    <title>Approach Labs AI - Building the Future with Artificial Intelligence</title>
+    <meta name="description" content="Approach Labs AI - Pioneering innovative AI solutions that empower businesses and individuals to achieve more.">
+    
+    <!-- Google Fonts - Libre Baskerville for headings, Almarai for body text as per design specs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
+    <!-- Semantic navigation structure for accessibility -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">Approach Labs AI</a>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="index.html" class="nav-link">Home</a>
+            <!-- Company logo/name as primary heading -->
+            <a href="#" class="nav-logo" aria-label="Approach Labs Home">
+                <img src="images/approach-labs-icon-rounded-modern.svg" alt="Approach Labs" class="nav-logo-image">
+                <span class="nav-logo-text">Approach Labs</span>
+            </a>
+            
+            <!-- Navigation menu with semantic structure -->
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="#home" class="nav-link active" role="menuitem" aria-current="page">Home</a>
                 </li>
-                <li class="nav-item">
-                    <a href="contact.html" class="nav-link">Contact</a>
+                <li class="nav-item" role="none">
+                    <a href="#contact" class="nav-link" role="menuitem">Contact</a>
                 </li>
             </ul>
         </div>
     </nav>
 
-    <main class="main-content">
-        <section class="hero">
+    <!-- Main content with semantic structure -->
+    <main class="main-content" role="main">
+        <!-- Hero section with headline and sub-headline as per specs -->
+        <section class="hero" id="home" aria-labelledby="hero-title">
             <div class="container">
-                <h1 class="hero-title">Approach Labs AI</h1>
-                <p class="hero-subtitle">Building the future with artificial intelligence</p>
-                <p class="hero-description">
-                    We're pioneering innovative AI solutions that empower businesses and individuals 
-                    to achieve more. Our cutting-edge approach combines deep technical expertise 
-                    with practical applications to deliver transformative results.
-                </p>
-                <a href="contact.html" class="cta-button">Get in Touch</a>
+                <!-- Primary headline using Libre Baskerville as per typography specs -->
+                <h1 class="hero-title" id="hero-title">
+                    Building the next wave of AI-native applications
+                </h1>
             </div>
         </section>
 
-        <section class="about">
+        <!-- Mission/About section with proper heading hierarchy -->
+        <section class="about" aria-labelledby="mission-title">
             <div class="container">
-                <h2>Our Mission</h2>
-                <p>
-                    At Approach Labs AI, we believe in the power of artificial intelligence to solve 
-                    complex challenges and create opportunities. We work with forward-thinking 
-                    organizations to implement AI solutions that drive growth, efficiency, and innovation.
+                <p class="section-description">
+                    We are AI-native builders, turning bleeding-edge capabilities into transformative products.
                 </p>
+            </div>
+        </section>
+
+        <!-- Contact section with Netlify form integration as per specs -->
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact-content">
+                    <!-- Contact information section -->
+                    <div class="contact-info">
+                        <h2 class="contact-title" id="contact-title">Let's Connect</h2>
+                        <p class="contact-description">
+                            We'd love to hear from founders, builders, and future users. Drop us a line and let's talk.
+                        </p>
+                        <p class="contact-email">
+                            <a href="mailto:contact@approachlabsai.com" aria-label="Send email to contact@approachlabsai.com">
+                                contact@approachlabsai.com
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <!-- Contact form with accessibility features and Netlify integration -->
+                    <div class="contact-form-container">
+                        <form 
+                            name="contact" 
+                            method="POST" 
+                            data-netlify="true" 
+                            class="contact-form"
+                            aria-labelledby="contact-title"
+                            novalidate
+                        >
+                            <!-- Hidden field for Netlify form recognition -->
+                            <input type="hidden" name="form-name" value="contact">
+                            
+                            <!-- Name fields in a row as per form design -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="firstName" 
+                                        name="firstName" 
+                                        class="form-input"
+                                        required 
+                                        aria-describedby="firstName-error"
+                                    >
+                                    <span id="firstName-error" class="error-message" aria-live="polite"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="lastName" 
+                                        name="lastName" 
+                                        class="form-input"
+                                        required 
+                                        aria-describedby="lastName-error"
+                                    >
+                                    <span id="lastName-error" class="error-message" aria-live="polite"></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Email field with validation -->
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    Email <span class="required" aria-label="required">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-input"
+                                    required 
+                                    aria-describedby="email-error"
+                                >
+                                <span id="email-error" class="error-message" aria-live="polite"></span>
+                            </div>
+                            
+                            <!-- Message textarea -->
+                            <div class="form-group">
+                                <label for="message" class="form-label">
+                                    Message <span class="required" aria-label="required">*</span>
+                                </label>
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    rows="6" 
+                                    class="form-textarea"
+                                    required 
+                                    aria-describedby="message-error"
+                                    placeholder="Tell us about your project or how we can help..."
+                                ></textarea>
+                                <span id="message-error" class="error-message" aria-live="polite"></span>
+                            </div>
+                            
+                            <!-- Submit button with pill-shaped design matching specs -->
+                            <button type="submit" class="submit-button" aria-describedby="submit-description">
+                                Send
+                            </button>
+                            <span id="submit-description" class="sr-only">Submit your contact form to get in touch with Approach Labs AI</span>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <!-- Semantic footer with company information -->
+    <footer class="footer" role="contentinfo">
         <div class="container">
-            <p>&copy; 2025 Approach Labs AI. All rights reserved.</p>
-            <p>Email: <a href="mailto:contact@approachlabsai.com">contact@approachlabsai.com</a></p>
+            <div class="footer-content">
+                <p class="footer-copy">
+                    &copy; 2025 Approach Labs AI. All rights reserved.
+                </p>
+                <p class="footer-contact">
+                    <a href="mailto:contact@approachlabsai.com" aria-label="Contact Approach Labs AI via email">
+                        contact@approachlabsai.com
+                    </a>
+                </p>
+            </div>
         </div>
     </footer>
 </body>
